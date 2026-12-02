@@ -21,7 +21,7 @@ const projects = [
     live: "https://dekuding1129.github.io/merch-game/",
     source: "https://github.com/Dekuding1129/merch-game",
     className: "project-visual--loot",
-    visual: <ProjectPreview src="/project-previews/loot.png" alt="Preview of the LOOT interactive 3D merchandise storefront" sizes="(max-width: 900px) 100vw, 60vw" />,
+    visual: <ProjectPreview src="/project-previews/loot.webp" alt="Preview of the LOOT interactive 3D merchandise storefront" sizes="(max-width: 900px) 100vw, 60vw" />,
   },
   {
     number: "02",
@@ -35,21 +35,21 @@ const projects = [
     live: "https://dekuding1129.github.io/mizrach-band/",
     source: "https://github.com/Dekuding1129/mizrach-band",
     className: "project-visual--mizrach",
-    visual: <ProjectPreview src="/project-previews/mizrach-pinaz.png" alt="Preview of the MIZRACH PINAZ music and culture homepage" sizes="(max-width: 900px) 100vw, 60vw" />,
+    visual: <ProjectPreview src="/project-previews/mizrach-pinaz.webp" alt="Preview of the MIZRACH PINAZ music and culture homepage" sizes="(max-width: 900px) 100vw, 60vw" />,
   },
   {
     number: "03",
     name: "ICE CREAM INVITATION",
     type: "Playful interactive experience",
     description:
-      "A self-contained Shairene tra Ice cream kit invitation with a one-line hero, playful No-button interaction, setup date and time scheduling, and a fireworks confirmation moment.",
+      "A self-contained ice cream kit invitation with a one-line hero, playful No-button interaction, setup date and time scheduling, and a fireworks confirmation moment.",
     impact:
       "A compact exercise in visual rhythm, mobile performance, accessible form flow, and turning a simple idea into a polished browser moment.",
     tags: ["Creative coding", "CSS motion", "JavaScript", "Mobile-first", "Forms"],
     live: "https://dekuding1129.github.io/ice-cream-invitation/",
     source: "https://github.com/Dekuding1129/ice-cream-invitation",
     className: "project-visual--icecream",
-    visual: <ProjectPreview src="/project-previews/ice-cream-invitation.png" alt="Preview of the Ice Cream Invitation interactive page" sizes="(max-width: 900px) 100vw, 60vw" />,
+    visual: <ProjectPreview src="/project-previews/ice-cream-invitation.webp" alt="Preview of the Ice Cream Invitation interactive page" sizes="(max-width: 900px) 100vw, 60vw" />,
   },
   {
     number: "04",
@@ -67,15 +67,37 @@ const projects = [
       ["Verify", "tsx + Python tests"],
     ],
     live: "https://www.youtube.com/@johngulliverlipata1085",
+    liveLabel: "Watch the series",
     source: "https://github.com/Dekuding1129/music-theory-shorts-remotion",
     className: "project-visual--shorts",
-    visual: <ProjectPreview src="/project-previews/shorts-automation.png" alt="Still from the automated video shorts pipeline" sizes="(max-width: 900px) 100vw, 60vw" />,
+    visual: <ProjectPreview src="/project-previews/shorts-automation.webp" alt="Still from the automated video shorts pipeline" sizes="(max-width: 900px) 100vw, 60vw" />,
+  },
+  {
+    number: "05",
+    name: "EMPOWER EVERYWHERE",
+    type: "Online learning platform",
+    description:
+      "A Filipino-first online learning site for students, pairing a bold editorial layout with clear pathways from student to teacher, tech, business, and community leader.",
+    impact:
+      "Translated a local, youth-focused identity into a clear, responsive interface that stays legible and energetic on small screens.",
+    tags: ["HTML", "CSS", "JavaScript", "Responsive design"],
+    about: [
+      ["Focus", "Filipino youth learning"],
+      ["Frontend", "HTML / CSS / JavaScript"],
+      ["Design", "Bold editorial layout"],
+      ["Pathways", "Student to community leader"],
+    ],
+    live: "https://dekuding1129.github.io/empower-everywhere/",
+    source: "https://github.com/Dekuding1129/empower-everywhere",
+    className: "project-visual--empower",
+    visual: <ProjectPreview src="/project-previews/empower-everywhere.webp" alt="Preview of the Empower Everywhere online learning site" sizes="(max-width: 900px) 100vw, 60vw" />,
   },
 ] as const;
 
 export default function Home() {
   return (
     <main>
+      <a className="skip-link" href="#work">Skip to content</a>
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="John Gulliver, back to top">
           JG<span>.</span>
@@ -158,7 +180,7 @@ export default function Home() {
                 </ul>
                 <div className="project-links">
                   <a className="text-link text-link--primary" href={project.live} target="_blank" rel="noreferrer">
-                    View live site <span aria-hidden="true">↗</span>
+                    {"liveLabel" in project ? project.liveLabel : "View live site"} <span aria-hidden="true">↗</span>
                   </a>
                   <a className="text-link" href={project.source} target="_blank" rel="noreferrer">
                     View source <span aria-hidden="true">↗</span>
@@ -172,15 +194,15 @@ export default function Home() {
         <article className="supporting-project">
           <div className="supporting-project__visual">
             <ProjectPreview
-              src="/princess-jane-preview.png"
+              src="/princess-jane-preview.webp"
               alt="Screenshot of the Princess Jane Diaz Raagas portfolio homepage"
               sizes="(max-width: 900px) 100vw, 55vw"
             />
-            <span className="supporting-project__number">04</span>
+            <span className="supporting-project__number">06</span>
             <span className="supporting-project__visual-corner">JOHN / FRONTEND</span>
           </div>
           <div className="supporting-project__copy">
-            <span>04 / Supporting work</span>
+            <span>06 / Supporting work</span>
             <h3>Princess Jane Portfolio</h3>
             <p>A responsive static portfolio with project sections, downloadable resources, and a live GitHub Pages deployment.</p>
             <div className="supporting-links">
@@ -247,6 +269,7 @@ export default function Home() {
         <footer>
           <span>© 2026 John Gulliver</span>
           <a href="https://github.com/Dekuding1129" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="mailto:johnlipata112904@gmail.com">Email ↗</a>
           <a href="#top">Back to top ↑</a>
         </footer>
       </section>
