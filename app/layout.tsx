@@ -4,13 +4,24 @@ import "./globals.css";
 const title = "John Gulliver — Creative Frontend Developer";
 const description = "John Gulliver builds responsive websites, interactive JavaScript experiences, and creative digital products from the Philippines.";
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "John Gulliver",
+  url: "https://dekuding1129.github.io/",
+  jobTitle: "Frontend Developer",
+  description,
+  address: { "@type": "PostalAddress", addressCountry: "PH" },
+  sameAs: ["https://github.com/Dekuding1129"],
+  knowsAbout: ["JavaScript", "TypeScript", "React", "Next.js", "Three.js", "HTML", "CSS", "WebGL"],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://dekuding1129.github.io"),
   title,
   description,
   authors: [{ name: "John Gulliver", url: "https://github.com/Dekuding1129" }],
   alternates: { canonical: "/" },
-  icons: { icon: "/og.png" },
   openGraph: {
     title,
     description,
@@ -26,5 +37,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#0d0d0c", colorScheme: "dark" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return (
+    <html lang="en-PH">
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        {children}
+      </body>
+    </html>
+  );
 }
