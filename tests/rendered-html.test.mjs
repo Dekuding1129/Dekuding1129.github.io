@@ -17,10 +17,15 @@ test("exports the complete portfolio homepage", async () => {
   assert.match(html, /MIZRACH PINAZ/);
   assert.match(html, /ICE CREAM INVITATION/);
   assert.match(html, /VIDEO AUTOMATION/);
-  assert.match(html, /shorts-automation\.png/);
+  assert.match(html, /Watch the series/);
+  assert.match(html, /EMPOWER EVERYWHERE/);
+  assert.match(html, /shorts-automation\.webp/);
   assert.match(html, /Princess Jane Portfolio/);
-  assert.match(html, /princess-jane-preview\.png/);
+  assert.match(html, /princess-jane-preview\.webp/);
+  assert.match(html, /06 \/ Supporting work/);
   assert.match(html, /johnlipata112904@gmail\.com/);
+  assert.doesNotMatch(html, /Shairene tra/);
+  assert.doesNotMatch(html, /project-previews\/[a-z-]+\.png/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/);
 
   const chunkDirectory = new URL("out/_next/static/chunks/", root);
@@ -33,12 +38,19 @@ test("exports the complete portfolio homepage", async () => {
 test("includes deployable assets and social metadata", async () => {
   const html = await readFile(new URL("out/index.html", root), "utf8");
   await access(new URL("out/og.png", root));
-  await access(new URL("out/princess-jane-preview.png", root));
-  await access(new URL("out/project-previews/shorts-automation.png", root));
+  await access(new URL("out/princess-jane-preview.webp", root));
+  await access(new URL("out/project-previews/loot.webp", root));
+  await access(new URL("out/project-previews/shorts-automation.webp", root));
+  await access(new URL("out/project-previews/empower-everywhere.webp", root));
+  await access(new URL("out/sitemap.xml", root));
+  await access(new URL("out/robots.txt", root));
+  await access(new URL("out/icon.svg", root));
 
   assert.match(html, /property="og:image"/);
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
   assert.match(html, /rel="canonical" href="https:\/\/dekuding1129\.github\.io\/?"/);
+  assert.match(html, /application\/ld\+json/);
+  assert.match(html, /rel="icon"[^>]*icon\.svg/);
 });
 
 test("offers a downloadable résumé", async () => {
