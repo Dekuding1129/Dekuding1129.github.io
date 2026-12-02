@@ -32,7 +32,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .header-status { justify-self: end; display: inline-flex; align-items: center; gap: 9px; }
 .header-status span { width: 7px; height: 7px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 0 4px rgba(215,223,90,.12); }
 
-.hero { min-height: 100svh; padding: 120px 4vw 34px; display: flex; flex-direction: column; overflow: hidden; }
+.hero { position: relative; min-height: 100svh; padding: 120px 4vw 34px; display: flex; flex-direction: column; overflow: hidden; }
+.hero-particles { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero > :not(.hero-particles) { position: relative; z-index: 1; }
 .hero-kicker { display: flex; justify-content: space-between; color: var(--muted); font: 11px/1.3 monospace; letter-spacing: .12em; text-transform: uppercase; }
 .hero h1 { margin: auto 0 30px; max-width: 1500px; font-size: clamp(66px, 11.9vw, 182px); line-height: .78; letter-spacing: -.075em; text-transform: uppercase; font-weight: 800; }
 .hero h1 > span { display: block; margin-left: 8vw; font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.06em; text-transform: lowercase; }

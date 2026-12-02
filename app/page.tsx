@@ -1,3 +1,4 @@
+import HeroParticles from "./hero-particles";
 import ProjectPreview from "./project-preview";
 
 const projects = [
@@ -91,6 +92,7 @@ export default function Home() {
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
+        <HeroParticles />
         <div className="hero-kicker">
           <span>Portfolio / 2026</span>
           <span>Based in the Philippines</span>
