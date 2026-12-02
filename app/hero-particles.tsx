@@ -8,8 +8,17 @@ const AMBER = "200, 121, 63";
 const FOCAL = 820;
 const CAMERA_Z = 300;
 const FIELD_DEPTH = 900;
+
 const LINK_DISTANCE = 118;
-const LINK_DISTANCE_SQ = LINK_DISTANCE * LINK_DISTANCE;
+const LINK_DISTANCE_MOBILE = 80;
+
+const PARTICLE_FLOOR = 80;
+const PARTICLE_CAP = 360;
+const PARTICLE_AREA_DIVISOR = 6000;
+
+const PARTICLE_FLOOR_MOBILE = 90;
+const PARTICLE_CAP_MOBILE = 140;
+const PARTICLE_AREA_DIVISOR_MOBILE = 8000;
 
 type Particle = {
   x: number;
@@ -113,8 +122,24 @@ export default function HeroParticles() {
     const creamSprite = createGlowSprite("255, 250, 240", PAPER);
     const warmSprite = createGlowSprite("255, 214, 170", AMBER);
 
-    const particleBudget = () =>
-      Math.max(80, Math.min(360, Math.round((width * height) / 6000)));
+    const particleBudget = () => {
+      const area = width * height;
+
+      if (mobile) {
+        return Math.max(
+          PARTICLE_FLOOR_MOBILE,
+          Math.min(
+            PARTICLE_CAP_MOBILE,
+            Math.round(area / PARTICLE_AREA_DIVISOR_MOBILE),
+          ),
+        );
+      }
+
+      return Math.max(
+        PARTICLE_FLOOR,
+        Math.min(PARTICLE_CAP, Math.round(area / PARTICLE_AREA_DIVISOR)),
+      );
+    };
 
     const seed = () => {
       particles = Array.from({ length: particleBudget() }, () =>
@@ -253,10 +278,16 @@ export default function HeroParticles() {
       }
 
       // Constellation web, brighter for nearer pairs and warmer near the cursor.
+      // Mobile uses a shorter link radius and skips the warm buckets entirely:
+      // there is no cursor presence there, so the warm tint would never show.
+      const linkDistance = mobile ? LINK_DISTANCE_MOBILE : LINK_DISTANCE;
+      const linkDistanceSq = linkDistance * linkDistance;
       const levels = 6;
-      const maxLineAlpha = 0.24;
+      const maxLineAlpha = mobile ? 0.18 : 0.24;
       const cool = Array.from({ length: levels }, () => new Path2D());
-      const warm = Array.from({ length: levels }, () => new Path2D());
+      const warm = mobile
+        ? null
+        : Array.from({ length: levels }, () => new Path2D());
 
       for (let i = 0; i < projected.length; i += 1) {
         const a = projected[i];
@@ -270,8 +301,8 @@ export default function HeroParticles() {
           const dy = a.sy - b.sy;
           const distSq = dx * dx + dy * dy;
 
-          if (distSq < LINK_DISTANCE_SQ) {
-            const proximity = 1 - Math.sqrt(distSq) / LINK_DISTANCE;
+          if (distSq < linkDistanceSq) {
+            const proximity = 1 - Math.sqrt(distSq) / linkDistance;
             const depthBoost = Math.min(1.35, (a.scale + b.scale) * 0.5);
             let alpha = proximity * 0.2 * (0.45 + depthBoost * 0.5);
 
@@ -290,7 +321,7 @@ export default function HeroParticles() {
               levels - 1,
               Math.max(0, Math.floor((alpha / maxLineAlpha) * levels)),
             );
-            const path = nearCursor ? warm[bucket] : cool[bucket];
+            const path = nearCursor && warm ? warm[bucket] : cool[bucket];
 
             path.moveTo(a.sx, a.sy);
             path.lineTo(b.sx, b.sy);
@@ -305,9 +336,11 @@ export default function HeroParticles() {
         ctx.lineWidth = 1.15 + (k / levels) * 0.9;
         ctx.stroke(cool[k]);
 
-        ctx.strokeStyle = `rgba(${AMBER}, ${alpha * 0.8 * presence})`;
-        ctx.lineWidth = 1.25 + (k / levels) * 1;
-        ctx.stroke(warm[k]);
+        if (warm) {
+          ctx.strokeStyle = `rgba(${AMBER}, ${alpha * 0.8 * presence})`;
+          ctx.lineWidth = 1.25 + (k / levels) * 1;
+          ctx.stroke(warm[k]);
+        }
       }
 
       // Amber threads from the cursor into its local constellation.
