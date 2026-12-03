@@ -60,3 +60,31 @@ test("offers a downloadable résumé", async () => {
   assert.match(html, /Download résumé/);
   await access(new URL("out/john-gulliver-resume.pdf", root));
 });
+
+test("exports mobile navigation and honest case studies", async () => {
+  const home = await readFile(new URL("out/index.html", root), "utf8");
+
+  assert.match(home, /nav-toggle/);
+  assert.match(home, /aria-controls="site-nav"/);
+  assert.match(home, /Read case study/);
+  assert.match(home, /\/work\/loot\//);
+  assert.match(home, /\/work\/empower-everywhere\//);
+
+  const loot = await readFile(new URL("out/work/loot/index.html", root), "utf8");
+  assert.match(loot, /It is live\. It is not validated\./);
+  assert.match(loot, /No analytics/i);
+
+  const empower = await readFile(
+    new URL("out/work/empower-everywhere/index.html", root),
+    "utf8",
+  );
+  assert.match(empower, /A concept campaign, not a school\./);
+  assert.match(empower, /sample stories/i);
+
+  await access(new URL("out/work/loot/index.html", root));
+  await access(new URL("out/work/empower-everywhere/index.html", root));
+
+  const sitemap = await readFile(new URL("out/sitemap.xml", root), "utf8");
+  assert.match(sitemap, /\/work\/loot\//);
+  assert.match(sitemap, /\/work\/empower-everywhere\//);
+});

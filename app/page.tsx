@@ -1,3 +1,4 @@
+import Link from "next/link";
 import HeroParticles from "./hero-particles";
 import SiteNav from "./site-nav";
 import ProjectPreview from "./project-preview";
@@ -21,6 +22,7 @@ const projects = [
     ],
     live: "https://dekuding1129.github.io/merch-game/",
     source: "https://github.com/Dekuding1129/merch-game",
+    caseStudy: "/work/loot/",
     className: "project-visual--loot",
     visual: <ProjectPreview src="/project-previews/loot.webp" alt="Preview of the LOOT interactive 3D merchandise storefront" sizes="(max-width: 900px) 100vw, 60vw" />,
   },
@@ -90,6 +92,7 @@ const projects = [
     ],
     live: "https://dekuding1129.github.io/empower-everywhere/",
     source: "https://github.com/Dekuding1129/empower-everywhere",
+    caseStudy: "/work/empower-everywhere/",
     className: "project-visual--empower",
     visual: <ProjectPreview src="/project-previews/empower-everywhere.webp" alt="Preview of the Empower Everywhere online learning site" sizes="(max-width: 900px) 100vw, 60vw" />,
   },
@@ -181,6 +184,11 @@ export default function Home() {
                   <a className="text-link" href={project.source} target="_blank" rel="noreferrer">
                     View source <span aria-hidden="true">↗</span>
                   </a>
+                  {"caseStudy" in project && (
+                    <Link className="text-link" href={project.caseStudy}>
+                      Read case study <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
                 </div>
               </div>
             </article>
