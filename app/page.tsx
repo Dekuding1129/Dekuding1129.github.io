@@ -1,4 +1,5 @@
 import HeroParticles from "./hero-particles";
+import SiteNav from "./site-nav";
 import ProjectPreview from "./project-preview";
 
 const projects = [
@@ -102,12 +103,7 @@ export default function Home() {
         <a className="wordmark" href="#top" aria-label="John Gulliver, back to top">
           JG<span>.</span>
         </a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="/john-gulliver-resume.pdf" download>Résumé</a>
-          <a href="#contact">Contact</a>
-        </nav>
+        <SiteNav />
         <a className="header-status" href="mailto:johnlipata112904@gmail.com">
           <span aria-hidden="true" /> Available for work
         </a>
